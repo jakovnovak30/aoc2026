@@ -2,7 +2,7 @@ binaries := $(basename $(wildcard *.cpp))
 objs := $(addsuffix .o, $(binaries))
 
 %: %.cpp
-	g++ -DDEBUG $< -o $@ -g
+	g++ $< -o $@ -g
 
 all: $(binaries)
 
