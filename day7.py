@@ -4,7 +4,6 @@ import z3
 
 if __name__ == '__main__':
     solver = z3.Solver()
-    equations = []
     variables = {}
     with open('input.txt', 'r') as file:
         for line in file:
@@ -45,14 +44,11 @@ if __name__ == '__main__':
 
                 solver.append(variables[key][0] == (variables[key2][0] + variables[key3][0])/2)
                 solver.append(variables[key][1] == (variables[key2][1] + variables[key3][1])/2)
-                # solver.append(0 == (variables[key2][0] + variables[key3][0])%2)
-                # solver.append(0 == (variables[key2][1] + variables[key3][1])%2)
             else:
                 print("error parsing")
                 exit(1)
 
-        solver.check()
-        # print(solver)
+        assert solver.check() == z3.sat
 
         print('part1: ',end='')
         print(solver.model()[variables["SHOVEL"][0]],end=',')
